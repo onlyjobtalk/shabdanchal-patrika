@@ -1,0 +1,568 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized website administrator entry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified email address of the administrator.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the administrator.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["uid", "email", "name", "createdAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Published or draft research paper, poem collection, or editorial piece.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "URL-safe unique identifier for the article.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["शोध आलेख", "काव्य रचनाएँ", "प्रवेशांक विशेष", "संपादकीय", "समीक्षा"],
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "authorDesignation": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "authorInstitution": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "authorEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "authorPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "authorPhoto": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "volumeIssue": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "publishedDate": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "readingTime": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "coverAlt": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "pdfUrl": {
+          "type": "string",
+          "description": "Optional embedded PDF URL (direct PDF link or Google Drive link).",
+          "maxLength": 500
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "keywords": {
+          "type": "array",
+          "description": "Up to 12 topic keywords."
+        },
+        "contentType": {
+          "type": "string",
+          "enum": ["prose", "poetry"],
+          "maxLength": 20
+        },
+        "contentText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft"],
+          "maxLength": 20
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "category",
+        "title",
+        "author",
+        "volumeIssue",
+        "publishedDate",
+        "coverImage",
+        "excerpt",
+        "contentType",
+        "contentText",
+        "status",
+        "featured",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JournalIssue": {
+      "title": "JournalIssue",
+      "description": "Journal volume/issue catalog entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["current", "inaugural", "special", "archive"],
+          "maxLength": 30
+        },
+        "categoryLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "editionNote": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "publicationCycle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "coverAlt": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "isLead": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "focusThemes": {
+          "type": "array",
+          "description": "Up to 10 theme tags."
+        },
+        "pdfUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "externalUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "categoryLabel",
+        "title",
+        "coverImage",
+        "isLead",
+        "summary",
+        "externalUrl",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EditorialMember": {
+      "title": "EditorialMember",
+      "description": "Public editorial board member profile.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "roleGroup": {
+          "type": "string",
+          "enum": ["संपादन", "परामर्श मंडल", "समीक्षा एवं भाषा", "तकनीकी प्रबंधन"],
+          "maxLength": 60
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "designation": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "institution": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "photo": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "photoScale": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "roleGroup",
+        "name",
+        "designation",
+        "institution",
+        "sortOrder",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global editable journal metadata and notice banner.",
+      "type": "object",
+      "properties": {
+        "fullTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "motto": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "volumeLabel": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "chiefEditorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "chiefEditorPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "coEditorPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "addressLine1": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "addressLine2": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "noticeTitle": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "noticeText": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["fullTitle", "email", "volumeLabel", "ownerId", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Author manuscript submission stored privately for editorial review.",
+      "type": "object",
+      "properties": {
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "affiliation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40
+        },
+        "discipline": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "citationStyle": {
+          "type": "string",
+          "enum": ["MLA (9th Edition)", "APA (7th Edition)"],
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "abstract": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "keywords": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewing", "accepted", "rejected"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorName",
+        "affiliation",
+        "email",
+        "phone",
+        "title",
+        "abstract",
+        "keywords",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Private contact inquiry submitted by a website visitor.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "read", "replied"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin UIDs managed exclusively by existing admins."
+    },
+    "/articles/{slug}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Research articles, poems, and special editions managed by admins; published entries publicly readable."
+    },
+    "/issues/{issueId}": {
+      "schema": { "$ref": "#/entities/JournalIssue" },
+      "description": "Journal issues catalog readable publicly and writable only by admins."
+    },
+    "/editorialBoard/{memberId}": {
+      "schema": { "$ref": "#/entities/EditorialMember" },
+      "description": "Public editorial board member directory writable only by admins."
+    },
+    "/siteSettings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Editable global journal configuration (single 'main' document)."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Private author manuscript submissions; public create-only, admin read/update/delete."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private visitor contact messages; public create-only, admin read/update/delete."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "शब्दांचल ई-पत्रिका | Shabdanchal Patrika",
+  "description": "साहित्य, संस्कृति एवं शिक्षा की त्रैमासिक, विशेषज्ञ-समीक्षित (Peer-Reviewed) हिंदी शोध ई-पत्रिका — लखनऊ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
